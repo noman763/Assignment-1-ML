@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Assignment - Saad Zahid</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        h2 { color: #1a73e8; margin-bottom: 10px; }
+        .main-container { width: 90%; max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
+        .section { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        /* Tabular Fields Grid Layout */
+        .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; justify-items: center; }
+        .input-group { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        label { font-size: 12px; color: #555; margin-bottom: 5px; font-weight: bold; width: 250px; text-align: left; }
+        
+        /* 250px Width Constraint */
+        input, select, button { width: 250px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; box-sizing: border-box; }
+        
+        button { background-color: #1a73e8; color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+        button:hover { background-color: #1557b0; transform: translateY(-2px); }
+        
+        .result-box { background: #e8f0fe; color: #1967d2; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center; border: 1px solid #d2e3fc; width: 100%; max-width: 860px; }
+        .image-section { text-align: center; }
+        .image-section form { display: flex; flex-direction: column; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <h2>Logistic Regression Classifier</h2>
+
+    <div class="main-container">
+        {% if result %}
+            <div class="result-box">{{ result }}</div>
+        {% endif %}
+
+        <div class="section">
+            <h3 style="text-align: center;">1. Heart Disease Risk Assessment</h3>
+            <form action="/predict_tab" method="post">
+                <div class="grid-form">
+                    <div class="input-group"><label>Age</label><input type="number" name="Age" placeholder="e.g. 45" required></div>
+                    <div class="input-group"><label>Gender (Male=1, Female=0)</label><input type="number" name="Gender" placeholder="1 or 0" required></div>
+                    <div class="input-group"><label>Blood Pressure</label><input type="number" name="BP" placeholder="e.g. 120" required></div>
+                    <div class="input-group"><label>Cholesterol Level</label><input type="number" name="Chol" placeholder="e.g. 200" required></div>
+                    <div class="input-group"><label>Exercise Habits (0-10)</label><input type="number" name="Ex" placeholder="Scale 1-10" required></div>
+                    <div class="input-group"><label>Smoking (Yes=1, No=0)</label><input type="number" name="Smoke" placeholder="1 or 0" required></div>
+                    <div class="input-group"><label>Family Heart Disease</label><input type="number" name="Family" placeholder="1 or 0" required></div>
+                    <div class="input-group"><label>Diabetes</label><input type="number" name="Diab" placeholder="1 or 0" required></div>
+                    <div class="input-group"><label>BMI</label><input type="number" step="0.1" name="BMI" placeholder="e.g. 24.5" required></div>
+                    <div class="input-group"><label>High Blood Pressure</label><input type="number" name="HBP" placeholder="1 or 0" required></div>
+                    <div class="input-group"><label>Low HDL Cholesterol</label><input type="number" name="LHDL" placeholder="e.g. 40" required></div>
+                    <div class="input-group"><label>High LDL Cholesterol</label><input type="number" name="HLDL" placeholder="e.g. 130" required></div>
+                    <div class="input-group"><label>Alcohol Consumption</label><input type="number" name="Alc" placeholder="Scale 1-10" required></div>
+                    <div class="input-group"><label>Stress Level</label><input type="number" name="Stress" placeholder="Scale 1-10" required></div>
+                    <div class="input-group"><label>Sleep Hours</label><input type="number" name="Sleep" placeholder="e.g. 7" required></div>
+                    <div class="input-group"><label>Sugar Consumption</label><input type="number" name="Sugar" placeholder="Scale 1-10" required></div>
+                    <div class="input-group"><label>Triglyceride Level</label><input type="number" name="Tri" placeholder="e.g. 150" required></div>
+                    <div class="input-group"><label>Fasting Blood Sugar</label><input type="number" name="FBS" placeholder="e.g. 100" required></div>
+                    <div class="input-group"><label>CRP Level</label><input type="number" step="0.1" name="CRP" placeholder="e.g. 1.0" required></div>
+                    <div class="input-group"><label>Homocysteine Level</label><input type="number" step="0.1" name="Homo" placeholder="e.g. 10.5" required></div>
+                </div>
+                <div style="display: flex; justify-content: center;">
+                    <button type="submit">Analyze Health Data</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="section image-section">
+            <h3>2. Image Classification (Cat vs Dog)</h3>
+            <form action="/predict_img" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/*" required>
+                <button type="submit" style="background-color: #34a853;">Classify Image</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
